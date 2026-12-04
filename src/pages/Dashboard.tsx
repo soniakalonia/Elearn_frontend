@@ -6,9 +6,9 @@ import { useShop } from "@/lib/store";
 import { absoluteUploadUrl } from "@/lib/api";
 import { formatINR } from "@/lib/data";
 import { cn } from "@/utils/cn";
+import MyBookings from "@/pages/MyBookings";
 
-
-type Tab = "overview" | "courses" | "career" |"my-bookings" | "wishlist" | "orders" | "certificates" | "billing" | "settings" | "password";
+type Tab = "overview" | "courses" | "career" | "my-bookings" | "wishlist" | "orders" | "certificates" | "billing" | "settings" | "password";
 
 const navItems: { id: Tab; label: string; icon: string }[] = [
   { id: "overview", label: "Dashboard", icon: "layout" },
@@ -22,7 +22,6 @@ const navItems: { id: Tab; label: string; icon: string }[] = [
   { id: "settings", label: "Profile", icon: "user" },
   { id: "password", label: "Update password", icon: "lock" },
 ];
-
 
 function parseCourseHours(len: string | null): number {
   if (!len) return 0;
@@ -52,7 +51,6 @@ export default function Dashboard() {
   const initials = displayName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
   const dateLabel = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
 
-  // ---- Stats from real enrollments ----
   const hoursLearned = useMemo(
     () => enrollments.reduce((sum, e) => sum + parseCourseHours(e.courseLength) * (e.progress / 100), 0),
     [enrollments]
@@ -69,7 +67,6 @@ export default function Dashboard() {
     ? shopCourses.find((c) => c.id === currentEnrollment.courseId) ?? null
     : null;
 
-  // ---- This week chart: count enrollments touched per day (last 7 days) ----
   const weekBars = useMemo(() => {
     const days: { label: string; key: string; active: number }[] = [];
     const today = new Date();
@@ -90,7 +87,6 @@ export default function Dashboard() {
   const totalActiveDays = weekBars.filter((b) => b.active > 0).length;
   const weekMax = Math.max(1, ...weekBars.map((b) => b.active));
 
-  // ---- Skills in focus: from career path matching user's most-touched category ----
   const skillFocus = useMemo(() => {
     if (enrollments.length === 0 || paths.length === 0) return [];
     const catCount: Record<number, number> = {};
@@ -110,19 +106,16 @@ export default function Dashboard() {
     }));
   }, [enrollments, paths]);
 
-  // ---- Wishlist courses (real, from wishlistIds) ----
   const savedCourses = useMemo(
     () => shopCourses.filter((c) => wishlistIds.includes(c.id)),
     [shopCourses, wishlistIds]
   );
 
-  // ---- Certificates: completed enrollments ----
   const certificates = useMemo(
     () => enrollments.filter((e) => e.progress >= 100),
     [enrollments]
   );
 
-  // ---- Recent orders (first 3) ----
   const recentOrders = orders.slice(0, 3);
 
   const go = (next: Tab) => {
@@ -431,6 +424,13 @@ export default function Dashboard() {
               <button type="button" onClick={() => navigate("courses")} className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-paper py-4 text-[0.76rem] font-medium text-muted transition-colors hover:border-ink hover:text-ink">
                 <Icon name="plus" size={14} /> Add another course
               </button>
+            </div>
+          )}
+
+          {/* MY COUNSELLING BOOKINGS */}
+          {tab === "my-bookings" && (
+            <div className="mt-5">
+              <MyBookings />
             </div>
           )}
 

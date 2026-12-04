@@ -83,25 +83,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-5 flex items-center gap-2">
-              {[
-                { name: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com" },
-                { name: "instagram", label: "Instagram", url: "https://www.instagram.com" },
-                { name: "twitter", label: "X", url: "https://x.com" },
-                { name: "youtube", label: "YouTube", url: "https://www.youtube.com" },
-              ].map((s) => (
-                <a
-                  key={s.name}
-                  href={s.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/65 transition-all hover:border-lime hover:bg-lime hover:text-ink"
-                >
-                  <Icon name={s.name} size={14} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {columns.map((col) => (
@@ -125,17 +106,6 @@ export default function Footer() {
               Career notes, new course drops and quiet discounts. Straight to your inbox.
             </p>
             <NewsletterForm light />
-            <div className="mt-5 flex items-center gap-2 rounded-xl border border-lime/20 bg-lime/5 p-3">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-lime text-ink">
-                <Icon name="sparkle" size={15} />
-              </span>
-              <div>
-                <p className="text-[0.7rem] font-semibold text-white">Not sure where to start?</p>
-                <a href="/dashboard" className="mt-0.5 inline-flex items-center gap-1 text-[0.68rem] text-lime hover:underline">
-                  See your roadmap <Icon name="arrowRight" size={11} />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 

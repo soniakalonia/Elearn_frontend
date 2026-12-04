@@ -221,7 +221,7 @@ function Categories() {
             eyebrow="Explore the catalogue"
             title={<>Pick a lane. <span className="italic-accent text-plum">Go deep.</span></>}
             copy="Real categories from the live catalogue."
-            action={<a href="#/courses" className="btn btn-outline">All categories <Icon name="arrowRight" size={15} /></a>}
+            action={<a href="/courses" className="btn btn-outline">All categories <Icon name="arrowRight" size={15} /></a>}
           />
         </Reveal>
 
@@ -237,7 +237,7 @@ function Categories() {
 
                 return (
                   <Reveal key={cat.id} delay={i * 45}>
-                    <a href={`#/courses?category=${cat.id}`} className="group card card-hover flex h-full flex-col overflow-hidden p-0">
+                    <a href={`/courses?category=${cat.id}`} className="group card card-hover flex h-full flex-col overflow-hidden p-0">
                       {/* Image Section */}
                       <div className="relative h-28 w-full bg-cream-deep overflow-hidden">
                         {imageUrl ? (
